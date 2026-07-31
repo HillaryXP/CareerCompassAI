@@ -47,7 +47,7 @@ export default function Landing() {
             </h1>
             <p style={{ fontSize: 17.5, maxWidth: 540 }}>
               CareerCompass AI analyzes your academic background, skills and interests against a
-              living catalogue of ICT and engineering roles — then explains exactly why each one fits,
+              living catalogue of ICT and engineering roles then explains exactly why each one fits,
               and what to learn next to fit even better.
             </p>
             <div className="row gap-3" style={{ marginTop: 8 }}>
@@ -82,9 +82,9 @@ export default function Landing() {
           <span className="eyebrow">How it works</span>
           <h2 style={{ fontSize: 34 }}>Three steps from confusion to a ranked plan.</h2>
         </div>
-        <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+        <div className="stagger" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 20 }}>
           {STEPS.map((s) => (
-            <div key={s.n} className="panel" style={{ position: 'relative' }}>
+            <div key={s.n} className="panel" style={{ position: 'relative', width: '100%' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 44, color: 'var(--ink-500)', position: 'absolute', top: 20, right: 24 }}>{s.n}</span>
               <h3 style={{ fontSize: 20, marginBottom: 12, maxWidth: '80%' }}>{s.title}</h3>
               <p>{s.body}</p>
@@ -99,9 +99,9 @@ export default function Landing() {
             <span className="eyebrow">Why it's different</span>
             <h2 style={{ fontSize: 34 }}>Guidance you can actually audit.</h2>
           </div>
-          <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }}>
+          <div className="stagger" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
             {FEATURES.map((f) => (
-              <div key={f.title} className="row gap-4 panel panel-tight" style={{ alignItems: 'flex-start' }}>
+              <div key={f.title} className="row gap-4 panel panel-tight" style={{ alignItems: 'flex-start', width: '100%' }}>
                 <span
                   style={{
                     width: 10, height: 10, borderRadius: 3, marginTop: 6, flexShrink: 0,

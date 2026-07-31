@@ -2,3 +2,5 @@ node_modules/
 storage/*.db
 storage/*.db-*
 .env
+
+.vercel

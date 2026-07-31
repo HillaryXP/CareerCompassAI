@@ -57,10 +57,10 @@ export default function Dashboard() {
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 32 }}>
         <div className="stack gap-2">
           <span className="eyebrow">Your matches</span>
-          <h1 style={{ fontSize: 32 }}>Welcome back, {firstName}.</h1>
+          <h1 style={{ fontSize: 'clamp(24px, 4vw, 32px)' }}>Welcome back, {firstName}.</h1>
           <p>Ranked using your skills, RIASEC profile and interests — {recs?.length || 0} careers scored.</p>
         </div>
-        <Link to="/onboarding" className="btn btn-secondary btn-sm">Update profile</Link>
+        <Link to="/onboarding" className="btn btn-secondary btn-sm" style={{ width: '100%', maxWidth: 220 }}>Update profile</Link>
       </div>
 
       {top && (
@@ -84,7 +84,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 22 }}>
+      <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 22 }}>
         {recs?.map((r) => (
           <CareerCard key={r.career.id} rec={r} />
         ))}

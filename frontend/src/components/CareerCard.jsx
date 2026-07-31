@@ -18,7 +18,9 @@ export default function CareerCard({ rec }) {
           <h3 style={{ fontSize: 21 }}>{career.title}</h3>
           <p style={{ fontSize: 14 }}>{career.summary}</p>
         </div>
-        <ScoreRing value={matchScore} size={72} />
+        <div style={{ alignSelf: 'flex-start' }}>
+          <ScoreRing value={matchScore} size={72} />
+        </div>
       </div>
 
       {topMatched.length > 0 && (

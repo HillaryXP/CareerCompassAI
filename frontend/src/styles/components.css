@@ -190,6 +190,8 @@ textarea.input { resize: vertical; min-height: 90px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .brand {
   display: flex;
@@ -220,6 +222,82 @@ textarea.input { resize: vertical; min-height: 90px; }
 .nav-link:hover { color: var(--text-hi); }
 .nav-link.active { color: var(--gold-300); }
 .nav-cta { display: flex; align-items: center; gap: var(--space-3); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  padding: 10px;
+}
+.hamburger-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-hi);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-spring), opacity 0.2s;
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 22px;
+  border-top: 1px solid var(--line);
+  background: rgba(7, 11, 22, 0.96);
+  backdrop-filter: blur(14px);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(4, 7, 16, 0.6);
+  animation: fadeUp 0.3s var(--ease-out);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-links,
+.mobile-menu .nav-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+}
+.mobile-menu .nav-link {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: background 0.2s, color 0.2s;
+}
+.mobile-menu .nav-link:hover {
+  background: var(--ink-800);
+  color: var(--text-hi);
+}
+.mobile-menu .nav-link.active {
+  background: rgba(245, 165, 36, 0.1);
+  color: var(--gold-300);
+}
+.mobile-menu .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 20px;
+}
 
 .avatar {
   width: 36px;
@@ -233,6 +311,95 @@ textarea.input { resize: vertical; min-height: 90px; }
   color: var(--ink-950);
   font-size: 14px;
   flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .navbar-inner {
+    padding: 14px 16px;
+    align-items: center;
+  }
+  .hamburger {
+    display: flex;
+    margin-left: auto;
+  }
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+  .mobile-menu {
+    display: none;
+  }
+  .mobile-menu.open {
+    display: flex;
+  }
+  .nav-link {
+    font-size: 13px;
+  }
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .panel-tight {
+    padding: 18px;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-sm {
+    padding: 10px 18px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stagger {
+    grid-template-columns: 1fr !important;
+  }
+  .stagger > * {
+    width: 100%;
+  }
+  .nav-cta .btn {
+    width: 100%;
+  }
+
+  /* Hero section grid → single column */
+  section:first-of-type > .container[style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Hero constellation hide on small screens */
+  section:first-of-type .container > div:last-child {
+    display: none;
+  }
+
+  /* Admin stats grid → single column */
+  [style*="repeat(3, 1fr)"]:not(.stagger):not(.nav-links) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .btn {
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+  h1 { font-size: 26px !important; }
+  h2 { font-size: 22px !important; }
 }
 
 /* ---------------- Match score ring ---------------- */
