@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "frontend-runtime-baseline",
+  "description": "Baseline runtime validation for the Vite React frontend.",
+  "steps": [
+    {
+      "id": "build",
+      "type": "command",
+      "command": "npm run build",
+      "cwd": ".",
+      "expectExitCode": 0
+    }
+  ]
+}

@@ -39,7 +39,7 @@ export default function Landing() {
             background: 'radial-gradient(circle at 15% 20%, rgba(245,165,36,0.12), transparent 45%), radial-gradient(circle at 85% 10%, rgba(75,214,196,0.1), transparent 40%)',
           }}
         />
-        <div className="container" style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 48, alignItems: 'center', paddingBottom: 40 }}>
+        <div className="container hero-grid" style={{ position: 'relative', zIndex: 1, paddingBottom: 40 }}>
           <div className="stack gap-5 fade-up">
             <span className="eyebrow">AI Career Paths Recommendation System</span>
             <h1 style={{ fontSize: 'clamp(38px, 5vw, 58px)' }}>
@@ -82,9 +82,9 @@ export default function Landing() {
           <span className="eyebrow">How it works</span>
           <h2 style={{ fontSize: 34 }}>Three steps from confusion to a ranked plan.</h2>
         </div>
-        <div className="stagger" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 20 }}>
+        <div className="stagger landing-grid-3">
           {STEPS.map((s) => (
-            <div key={s.n} className="panel" style={{ position: 'relative', width: '100%' }}>
+            <div key={s.n} className="panel" style={{ position: 'relative' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 44, color: 'var(--ink-500)', position: 'absolute', top: 20, right: 24 }}>{s.n}</span>
               <h3 style={{ fontSize: 20, marginBottom: 12, maxWidth: '80%' }}>{s.title}</h3>
               <p>{s.body}</p>
@@ -99,7 +99,7 @@ export default function Landing() {
             <span className="eyebrow">Why it's different</span>
             <h2 style={{ fontSize: 34 }}>Guidance you can actually audit.</h2>
           </div>
-          <div className="stagger" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
+          <div className="stagger landing-grid-2">
             {FEATURES.map((f) => (
               <div key={f.title} className="row gap-4 panel panel-tight" style={{ alignItems: 'flex-start', width: '100%' }}>
                 <span
