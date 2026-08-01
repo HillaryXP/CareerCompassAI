@@ -2,7 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
-import { pathToFileURL } from 'url';
+import { pathToFileURL, fileURLToPath } from 'url';
+import path from 'path';
 
 import authRoutes from './routes/auth.routes.js';
 import profileRoutes from './routes/profile.routes.js';
@@ -27,6 +28,19 @@ export function createApp() {
   app.use('/api/careers', careersRoutes);
   app.use('/api/recommendations', recommendRoutes);
   app.use('/api/admin', adminRoutes);
+
+  // Serve frontend static build if present
+  try {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const frontendDist = path.resolve(__dirname, '..', 'frontend', 'dist');
+    app.use(express.static(frontendDist));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  } catch (err) {
+    console.warn('Frontend static serving not configured:', err && err.message);
+  }
 
   app.use((req, res) => res.status(404).json({ error: 'Route not found.' }));
 

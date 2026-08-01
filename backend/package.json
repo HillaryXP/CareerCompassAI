@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "start": "node src/server.js",
+    "build-frontend": "cd ../frontend && npm install --no-audit --no-fund && npm run build",
+    "start": "npm run build-frontend && node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node src/data/seed.js"
   },
