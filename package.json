@@ -1,0 +1,9 @@
+{
+  "name": "careercompassai",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd backend && npm install --no-audit --no-fund && npm run build-frontend",
+    "start": "cd backend && npm install --no-audit --no-fund && npm start"
+  }
+}
