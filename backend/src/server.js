@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
+import fs from 'fs';
 import { pathToFileURL, fileURLToPath } from 'url';
 import path from 'path';
 
@@ -35,7 +36,6 @@ export function createApp() {
     // frontend is a sibling of backend in the repo root (/app/frontend)
     const frontendDist = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
     // only serve static if the build exists
-    const fs = await import('fs');
     if (fs.existsSync(frontendDist)) {
       app.use(express.static(frontendDist));
       app.get('*', (req, res, next) => {
