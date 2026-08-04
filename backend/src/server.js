@@ -32,12 +32,19 @@ export function createApp() {
   // Serve frontend static build if present
   try {
     const __dirname = path.dirname(fileURLToPath(import.meta.url));
-    const frontendDist = path.resolve(__dirname, '..', 'frontend', 'dist');
-    app.use(express.static(frontendDist));
-    app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api')) return next();
-      res.sendFile(path.join(frontendDist, 'index.html'));
-    });
+    // frontend is a sibling of backend in the repo root (/app/frontend)
+    const frontendDist = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
+    // only serve static if the build exists
+    const fs = await import('fs');
+    if (fs.existsSync(frontendDist)) {
+      app.use(express.static(frontendDist));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api')) return next();
+        res.sendFile(path.join(frontendDist, 'index.html'));
+      });
+    } else {
+      console.warn('Frontend build not found at', frontendDist);
+    }
   } catch (err) {
     console.warn('Frontend static serving not configured:', err && err.message);
   }
