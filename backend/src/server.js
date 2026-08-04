@@ -62,6 +62,13 @@ export async function startServer() {
   return new Promise((resolve) => {
     const server = app.listen(PORT, HOST, () => {
       console.log(`CareerCompass AI API running on http://${HOST}:${PORT}`);
+      // Also listen on port 5173 to handle cases where the platform routes
+      // traffic to that port (some builders set service domain targetPort).
+      if (PORT !== 5173) {
+        app.listen(5173, HOST, () => {
+          console.log(`Also listening on http://${HOST}:5173 for compatibility`);
+        });
+      }
       resolve(server);
     });
   });
